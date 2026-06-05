@@ -1,0 +1,826 @@
+/* ==========================================================================
+   DESIGN SYSTEM & CONSTANTS (style.css)
+   ========================================================================== */
+
+:root {
+    /* Fonts */
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    /* Transition speeds */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Box Shadows */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 10px 20px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.12);
+    
+    /* Layout Constants */
+    --border-radius-sm: 8px;
+    --border-radius-md: 16px;
+    --border-radius-lg: 24px;
+}
+
+/* --- Light Theme Palette --- */
+.light-theme {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #f1f5f9;
+    --border-color: #e2e8f0;
+    
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+    
+    --brand-primary: #2563eb;     /* Royal Blue */
+    --brand-primary-hover: #1d4ed8;
+    --brand-accent: #7c3aed;      /* Violet */
+    
+    --status-success: #10b981;    /* Emerald */
+    --status-success-bg: #ecfdf5;
+    --status-error: #ef4444;      /* Red */
+    --status-error-bg: #fef2f2;
+    --status-warning: #f59e0b;    /* Amber */
+    --status-warning-bg: #fffbeb;
+}
+
+/* --- Dark Theme Palette --- */
+.dark-theme {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-tertiary: #334155;
+    --border-color: #334155;
+    
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #64748b;
+    
+    --brand-primary: #3b82f6;
+    --brand-primary-hover: #60a5fa;
+    --brand-accent: #a78bfa;
+    
+    --status-success: #34d399;
+    --status-success-bg: #064e3b;
+    --status-error: #f87171;
+    --status-error-bg: #7f1d1d;
+    --status-warning: #fbbf24;
+    --status-warning-bg: #78350f;
+}
+
+/* ==========================================================================
+   RESET & BASE STYLES
+   ========================================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    transition: background-color var(--transition-normal), color var(--transition-normal);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ==========================================================================
+   COMPONENTS
+   ========================================================================== */
+
+/* --- Buttons --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 15px;
+    padding: 10px 20px;
+    border-radius: var(--border-radius-sm);
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    text-decoration: none;
+    gap: 8px;
+}
+
+.btn-primary {
+    background-color: var(--brand-primary);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: var(--brand-primary-hover);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--border-color);
+}
+
+.btn-help {
+    width: 100%;
+    background-color: var(--bg-tertiary);
+    color: var(--brand-primary);
+    border: 2px dashed var(--brand-primary);
+    border-radius: var(--border-radius-sm);
+    padding: 12px;
+    margin-top: 16px;
+    font-size: 16px;
+}
+
+.btn-help:hover, .btn-help.active {
+    background-color: var(--brand-primary);
+    color: #ffffff;
+    border-style: solid;
+}
+
+.icon-btn {
+    padding: 10px;
+    border-radius: 50%;
+}
+
+/* ==========================================================================
+   LAYOUT SECTIONS
+   ========================================================================== */
+
+/* --- Header --- */
+.app-header {
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    padding: 24px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+}
+
+.header-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-area h1 {
+    font-size: 24px;
+    color: var(--text-primary);
+}
+
+.logo-area .subtitle {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+.badge {
+    display: inline-block;
+    background-color: var(--brand-accent);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border-radius: 20px;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+}
+
+.actions-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* --- Progress Section --- */
+.progress-section {
+    margin: 24px auto 0 auto;
+}
+
+.progress-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.progress-header h2 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+#progress-text {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--brand-primary);
+}
+
+.progress-bar-wrapper {
+    height: 8px;
+    background-color: var(--bg-tertiary);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--brand-primary), var(--brand-accent));
+    width: 0%;
+    border-radius: 4px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Tabs --- */
+.week-tabs-nav {
+    margin: 24px auto;
+}
+
+.tabs-scroll-container {
+    display: flex;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 6px;
+    box-shadow: var(--shadow-sm);
+}
+
+.tab-btn {
+    flex: 1;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 15px;
+    padding: 12px;
+    border-radius: var(--border-radius-sm);
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    text-align: center;
+}
+
+.tab-btn:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-primary);
+}
+
+.tab-btn.active {
+    background-color: var(--brand-primary);
+    color: #ffffff;
+    box-shadow: var(--shadow-sm);
+}
+
+/* --- Active Week Control --- */
+.week-content {
+    display: none;
+}
+
+.week-content.active {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* --- Exercise Card --- */
+.exercise-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: 32px;
+    box-shadow: var(--shadow-md);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.exercise-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.exercise-card.completed {
+    border-left: 6px solid var(--status-success);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+}
+
+.ex-number {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--brand-accent);
+}
+
+.completion-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.completion-checkbox input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--status-success);
+    cursor: pointer;
+}
+
+.exercise-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.exercise-img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--border-radius-sm);
+    box-shadow: var(--shadow-sm);
+}
+
+.img-group {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    align-items: center;
+}
+
+.img-group img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* --- Help Content --- */
+.help-content {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    animation: slideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.help-content.hidden {
+    display: none;
+}
+
+.hint-box, .reminder-box {
+    border-radius: var(--border-radius-md);
+    padding: 20px;
+    font-size: 15px;
+}
+
+.hint-box {
+    background-color: var(--status-warning-bg);
+    border-left: 5px solid var(--status-warning);
+    color: var(--text-primary);
+}
+
+.hint-box h3 {
+    color: var(--status-warning);
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.reminder-box {
+    background-color: var(--status-success-bg);
+    border-left: 5px solid var(--status-success);
+    color: var(--text-primary);
+}
+
+.reminder-box h3 {
+    color: var(--status-success);
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.math-formulas ul {
+    margin-left: 20px;
+    margin-top: 8px;
+}
+
+.math-formulas li {
+    margin-bottom: 6px;
+}
+
+/* --- Interactive QCM (Semaine 4) --- */
+.qcm-interactive-area {
+    width: 100%;
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 24px;
+    margin-top: 24px;
+}
+
+.qcm-interactive-area h3 {
+    font-size: 16px;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+}
+
+.qcm-question {
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 16px;
+}
+
+.qcm-question:last-child {
+    margin-bottom: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.q-num {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.qcm-options {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn-option {
+    background-color: var(--bg-secondary);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    font-size: 14px;
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.btn-option:hover {
+    border-color: var(--brand-primary);
+    color: var(--brand-primary);
+}
+
+.btn-option.correct {
+    background-color: var(--status-success);
+    color: #ffffff;
+    border-color: var(--status-success);
+}
+
+.btn-option.wrong {
+    background-color: var(--status-error);
+    color: #ffffff;
+    border-color: var(--status-error);
+}
+
+.qcm-explanation {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: var(--border-radius-sm);
+    font-size: 14px;
+    line-height: 1.5;
+    animation: slideDown 0.2s ease;
+}
+
+.success-box {
+    background-color: var(--status-success-bg);
+    border-left: 4px solid var(--status-success);
+}
+
+.error-box {
+    background-color: var(--status-error-bg);
+    border-left: 4px solid var(--status-error);
+}
+
+/* --- Modal Print Config --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    overflow: auto;
+}
+
+.modal-content {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    max-width: 500px;
+    margin: 15% auto;
+    padding: 32px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    animation: zoomIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.close-btn {
+    position: absolute;
+    right: 20px;
+    top: 16px;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    color: var(--text-primary);
+}
+
+.modal-content h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border-radius: var(--border-radius-sm);
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.radio-label input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--brand-primary);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+/* ==========================================================================
+   PRINT STYLES (@media print)
+   ========================================================================== */
+
+.print-only {
+    display: none;
+}
+
+@media print {
+    /* Base resets for A4 paper */
+    @page {
+        size: A4 portrait;
+        margin: 15mm 15mm 15mm 15mm;
+    }
+
+    body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        font-size: 12pt !important;
+    }
+
+    /* Hide UI controls */
+    .no-print {
+        display: none !important;
+    }
+
+    .print-only {
+        display: block !important;
+    }
+
+    /* Print Header */
+    .print-header-box {
+        border-bottom: 2px solid #000000;
+        padding-bottom: 12px;
+        margin-bottom: 24px;
+        display: flex !important;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .print-header-box h1 {
+        font-size: 20pt;
+        font-weight: 800;
+    }
+
+    .print-header-box h2 {
+        font-size: 14pt;
+        font-weight: 600;
+        color: #333333;
+    }
+
+    .print-meta {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 600;
+        font-size: 11pt;
+        margin-top: 12px;
+    }
+
+    /* Force visibility of active weeks based on scope class */
+    .weeks-wrapper .week-content {
+        display: none !important;
+    }
+
+    /* Scope selectors */
+    body.print-all .weeks-wrapper .week-content {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+    
+    body.print-w1 #week-1 { display: flex !important; flex-direction: column !important; }
+    body.print-w2 #week-2 { display: flex !important; flex-direction: column !important; }
+    body.print-w3 #week-3 { display: flex !important; flex-direction: column !important; }
+    body.print-w4 #week-4 { display: flex !important; flex-direction: column !important; }
+
+    /* Exercise Card Formatting */
+    .exercise-card {
+        background-color: #ffffff !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin-bottom: 30px !important;
+        page-break-inside: avoid !important; /* Prevent split across pages */
+        transform: none !important;
+    }
+
+    .exercise-img {
+        max-width: 90% !important;
+        height: auto !important;
+        display: block;
+        margin: 0 auto !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    .img-group {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 15px !important;
+    }
+
+    .img-group img {
+        max-width: 90% !important;
+        margin: 0 auto !important;
+    }
+
+    /* Option: Clean print (Default) */
+    body.print-opt-clean .help-section,
+    body.print-opt-clean .print-hints-section {
+        display: none !important;
+    }
+
+    /* Option: With help embedded */
+    body.print-opt-help .help-content {
+        display: flex !important;
+        margin-top: 15px !important;
+    }
+
+    body.print-opt-help .hint-box,
+    body.print-opt-help .reminder-box {
+        background-color: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        border-left: 5px solid #000000 !important;
+        color: #000000 !important;
+        page-break-inside: avoid !important;
+    }
+
+    body.print-opt-help .print-hints-section {
+        display: none !important;
+    }
+
+    /* Option: Only hints booklet */
+    body.print-opt-onlyhints .weeks-wrapper {
+        display: none !important;
+    }
+
+    body.print-opt-onlyhints .print-hints-section {
+        display: block !important;
+    }
+
+    .print-hints-section h2.section-title {
+        font-size: 16pt;
+        border-bottom: 2px solid #000000;
+        padding-bottom: 6px;
+        margin-bottom: 20px;
+    }
+
+    .print-week-title-sub {
+        font-size: 13pt;
+        margin-top: 25px;
+        border-bottom: 1px dashed #666666;
+        padding-bottom: 4px;
+        color: #333333;
+        page-break-after: avoid;
+    }
+
+    .print-ex-help-card {
+        margin-bottom: 24px;
+        page-break-inside: avoid;
+    }
+
+    .print-ex-help-card h4 {
+        font-size: 11pt;
+        margin-bottom: 8px;
+    }
+
+    .print-ex-help-card .help-content {
+        display: flex !important;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .print-ex-help-card .hint-box,
+    .print-ex-help-card .reminder-box {
+        background-color: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        border-left: 5px solid #333333 !important;
+        color: #000000 !important;
+        padding: 12px !important;
+    }
+
+    /* Page Breaks control between weeks in All weeks mode */
+    body.print-all #week-2,
+    body.print-all #week-3,
+    body.print-all #week-4 {
+        page-break-before: always !important;
+    }
+
+    .page-break {
+        page-break-before: always !important;
+    }
+}

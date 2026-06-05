@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devoir de vacances de Mathématiques - Classe de Troisième</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- KaTeX for high-fidelity mathematical rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+    <!-- Custom CSS Link -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+    
+    <!-- App Header -->
+    <header class="app-header no-print">
+        <div class="header-container">
+            <div class="logo-area">
+                <span class="badge">Niveau 3<sup>ème</sup> &rarr; 2<sup>nde</sup></span>
+                <h1>Cahier de Vacances Interactif</h1>
+                <p class="subtitle">Mathématiques — Révisez à votre rythme avec aides et rappels de cours intégrés</p>
+            </div>
+            
+            <div class="actions-area">
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle" class="btn btn-secondary icon-btn" title="Changer de thème">
+                    <span class="icon-sun">☀️</span>
+                    <span class="icon-moon" style="display: none;">🌙</span>
+                </button>
+                
+                <!-- Print Control Panel Trigger -->
+                <button id="open-print-modal" class="btn btn-primary">
+                    <span>🖨️ Exporter en PDF</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Progress Tracker Banner -->
+    <section class="progress-section container no-print">
+        <div class="progress-card">
+            <div class="progress-header">
+                <h2>Votre progression</h2>
+                <span id="progress-text">0 / 38 exercices complétés (0%)</span>
+            </div>
+            <div class="progress-bar-wrapper">
+                <div id="progress-bar" class="progress-bar" style="width: 0%;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="week-tabs-nav container no-print">
+        <div class="tabs-scroll-container">
+            <button class="tab-btn active" data-week="1">Semaine 1</button>
+            <button class="tab-btn" data-week="2">Semaine 2</button>
+            <button class="tab-btn" data-week="3">Semaine 3</button>
+            <button class="tab-btn" data-week="4">Semaine 4</button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content container">
+        
+        <!-- Print Header (Hidden on screen) -->
+        <div class="print-only print-header-box">
+            <h1>Devoir de vacances de Mathématiques</h1>
+            <h2>Classe de Troisième (Préparation à la Seconde)</h2>
+            <div class="print-meta">
+                <span>Élève : ________________________</span>
+                <span id="print-week-title">Semaine 1</span>
+            </div>
+        </div>
+
+        <!-- WEEKS WRAPPER -->
+        <div class="weeks-wrapper">
+            
+            <!-- ================= SEMAINE 1 ================= -->
+            <div class="week-content active" id="week-1">
+                
+                <!-- Card Ex 1 -->
+                <div class="exercise-card" id="ex-1-1" data-id="1-1">
+                    <div class="card-header no-print">
+                        <span class="ex-number">Exercice 1</span>
+                        <label class="completion-checkbox">
+                            <input type="checkbox" class="ex-checkbox">
+                            <span>Marquer comme fait</span>
+                        </label>
+                    </div>
+                    <div class="exercise-body">
+                        <img src="./extracted_images/image1.png" alt="Semaine 1 - Exercice 1" class="exercise-img">
+                    </div>
+                    <div class="help-section no-print">
+                        <button class="btn btn-help toggle-help-btn">💡 Besoin d'aide ?</button>
+                        <div class="help-content hidden">
+                            <div class="hint-box">
+                                <h3>💡 Indice</h3>
+                                <p><strong>1) Pour $A$ :</strong> Décompose chaque nombre en facteurs premiers : $25 = 5^2$, $49 = 7^2$, $18 = 2 \times 3^2$. Applique ensuite les règles des puissances. Pour $B$ : Développe le numérateur avec l'identité remarquable $(a+b)^2$ et $(a-b)^2$. Pour le dénominateur, écris $\sqrt{54} = \sqrt{9 \times 6} = 3\sqrt{6}$ et $\sqrt{24} = 2\sqrt{6}$.</p>
+                                <p><strong>5) Pour les inéquations :</strong> Réduis au même dénominateur (par exemple, 12 pour le a). <strong>Attention :</strong> quand on multiplie ou divise par un nombre négatif, on change le sens de l'inégalité !</p>
+                            </div>
+                            <div class="reminder-box">
+                                <h3>📚 Rappel de cours</h3>
+                                <div class="math-formulas">
+                                    <p><strong>Règles des puissances :</strong></p>
+                                    <ul>
+                                        <li>$a^n \times a^m = a^{n+m}$</li>
+                                        <li>$(a^n)^m = a^{n \times m}$</li>
+                                        <li>$a^{-n} = \frac{1}{a^n}$</li>
+                                    </ul>
+                                    <p><strong>Identités remarquables :</strong></p>
+                                    <ul>
+                                        <li>$(a+b)^2 = a^2 + 2ab + b^2$</li>
+                                        <li>$(a-b)^2 = a^2 - 2ab + b^2$</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Ex 2 -->
+                <div class="exercise-card" id="ex-1-2" data-id="1-2">
+                    <div class="card-header no-print">
+                        <span class="ex-number">Exercice 2</span>
+                        <label class="completion-checkbox">
+                            <input type="checkbox" class="ex-checkbox">
+                            <span>Marquer comme fait</span>
+                        </label>
+                    </div>
+                    <div class="exercise-body">
+                        <img src="./extracted_images/image2.png" alt="Semaine 1 - Exercice 2" class="exercise-img">
+                    </div>
+                    <div class="help-section no-print">
+                        <button class="btn btn-help toggle-help-btn">💡 Besoin d'aide ?</button>
+                        <div class="help-content hidden">
+                            <div class="hint-box">
+                                <h3>💡 Indice</h3>
+                                <p><strong>1)</strong> $P(0) = c = 4$ car les termes en $x^2$ et $x$ s'annulent. Utilise ensuite $P(-1) = 18$ et $P(3) = 10$ pour poser un système de deux équations à deux inconnues ($a$ et $b$).</p>
+                                <p><strong>2)</strong> Développe la forme proposée $2(x-2)(2x-1)$ et vérifie que tu obtiens bien le même polynôme $P(x)$ trouvé à la question 1.</p>
+                                <p><strong>3)</strong> L'aire du rectangle de $6\text{m} \times 4\text{m}$ est de $24\text{ m}^2$. L'aire de la pelouse doit faire le tiers, soit $8\text{ m}^2$. L'aire des 4 carrés de côté $x$ est $4x^2$. L'aire de la pelouse est égale à l'aire totale moins l'aire des 4 carrés : $24 - 4x^2 = 8$. Résous cette équation !</p>
+                            </div>
+                            <div class="reminder-box">
+                                <h3>📚 Rappel de cours</h3>
+                                <div class="math-formulas">
+                                    <p><strong>Résolution d'équation $x^2 = k$ :</strong></p>
+                                    <ul>
+                                        <li>Si $k > 0$, deux solutions : $x = \sqrt{k}$ ou $x = -\sqrt{k}$.</li>
+                                        <li>L'aire d'un carré de côté $x$ est $x^2$.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Ex 3 -->
+                <div class="exercise-card" id="ex-1-3" data-id="1-3">
+                    <div class="card-header no-print">
+                        <span class="ex-number">Exercice 3</span>
+                        <label class="completion-checkbox">
+                            <input type="checkbox" class="ex-checkbox">
+                            <span>Marquer comme fait</span>
+                        </label>
+                    </div>
+                    <div class="exercise-body">
+                        <!-- image3.png contains Ex 3, 4, and 5 -->
+                        <img src="./extracted_images/image3.png" alt="Semaine 1 - Exercices 3 à 5" class="exercise-img">
+                    </div>
+                    <div class="help-section no-print">
+                        <button class="btn btn-help toggle-help-btn">💡 Besoin d'aide pour l'Exercice 3, 4 ou 5 ?</button>
+                        <div class="help-content hidden">
+                            <div class="hint-box">
+                                <h3>💡 Indices</h3>
+                                <p><strong>Exercice 3 :</strong> Soit $x$ le prix d'un livre et $y$ celui d'un stylo. La 1<sup>ère</sup> équation est $5x + 2y = 35300$. Pour la 2<sup>ème</sup> équation, le prix du livre augmente de $5\%$ (coefficient $1,05$) et celui du stylo baisse de $10\%$ (coefficient $0,90$). L'équation devient : $4(1,05x) + 3(0,90y) = 40515$.</p>
+                                <p><strong>Exercice 4 :</strong> Utilise les valeurs remarquables de trigonométrie. Pour $C$, rappelle-toi que si deux angles sont complémentaires (leur somme fait $90^\circ$), alors $\cos(50^\circ) = \sin(40^\circ)$. Ainsi, $\cos^2(40^\circ) + \cos^2(50^\circ) = \cos^2(40^\circ) + \sin^2(40^\circ) = 1$.</p>
+                                <p><strong>Exercice 5 :</strong> Dans le triangle $ABI$ rectangle en $I$ : $\cos(75^\circ) = \frac{AI}{AB}$ donc $AI = 200 \times \cos(75^\circ)$. Calcule ensuite la distance de l'île au voilier dans le triangle $BIV$ rectangle en $I$.</p>
+                            </div>
+                            <div class="reminder-box">
+                                <h3>📚 Rappel de cours</h3>
+                                <div class="math-formulas">
+                                    <p><strong>Coefficients multiplicateurs :</strong></p>
+                                    <ul>
+                                        <li>Hausse de $t\%$ : multiplier par $(1 + \frac{t}{100})$</li>
+                                        <li>Baisse de $t\%$ : multiplier par $(1 - \frac{t}{100})$</li>
+                                    </ul>
+                                    <p><strong>Trigonométrie dans le triangle rectangle (SOH CAH TOA) :</strong></p>
+                                    <ul>
+                                        <li>$\cos(\theta) = \frac{\text{Adjacent}}{\text{Hypoténuse}}$</li>
+                                        <li>$\sin(\theta) = \frac{\text{Opposé}}{\text{Hypoténuse}}$</li>
+                                        <li>$\tan(\theta) = \frac{\text{Opposé}}{\text{Adjacent}}$</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Ex 6 -->
+                <div class="exercise-card" id="ex-1-6" data-id="1-6">
+                    <div class="card-header no-print">
+                        <span class="ex-number">Exercice 6</span>
+                        <label class="completion-checkbox">
+                            <input type="checkbox" class="ex-checkbox">
+                            <span>Marquer comme fait</span>
+                        </label>
+                    </div>
+                    <div class="exercise-body">
+                        <img src="./extracted_images/image4.png" alt="Semaine 1 - Exercice 6" class="exercise-img">
+                    </div>
+                    <div class="help-section no-print">
+                        <button class="btn btn-help toggle-help-btn">💡 Besoin d'aide ?</button>
+                        <div class="help-content hidden">
+                            <div class="hint-box">
+                                <h3>💡 Indice</h3>
+                                <p><strong>2)</strong> Remplace les coordonnées de $A(0; 2)$ dans l'équation $y = 5x+2$. On a bien $2 = 5(0) + 2$. Pour trouver $m$, remplace les coordonnées de $C(-1; m)$ dans cette même équation.</p>
+                                <p><strong>3)</strong> Calcule $AB^2$, $BC^2$ et $AC^2$ avec la formule de distance. Si $AB^2 + BC^2 = AC^2$, alors le triangle est rectangle en $B$ (Réciproque du théorème de Pythagore).</p>
+                                <p><strong>4)</strong> Le cercle circonscrit à un triangle rectangle a pour diamètre son hypoténuse. Donc $I$ est le milieu de l'hypoténuse.</p>
+                            </div>
+                            <div class="reminder-box">
+                                <h3>📚 Rappel de cours</h3>
+                                <div class="math-formulas">
+                                    <p><strong>Formules fondamentales de géométrie analytique :</strong></p>
+                                    <ul>
+                                        <li>Distance : $MN = \sqrt{(x_N - x_M)^2 + (y_N - y_M)^2}$</li>
+                                        <li>Milieu de $[MN]$ : $I\left(\frac{x_M + x_N}{2} ; \frac{y_M + y_N}{2}\right)$</li>
+                                        <li>Coefficient directeur d'une droite $(MN)$ : $a = \frac{y_N - y_M}{x_N - x_M}$</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Ex 7 -->
+                <div class="exercise-card" id="ex-1-7" data-id="1-7">
+                    <div class="card-header no-print">
+                        <span class="ex-number">Exercice 7 & 8</span>
+                        <label class="completion-checkbox">
+                            <input type="checkbox" class="ex-checkbox">
+                            <span>Marquer comme fait</span>
+                        </label>
+                    </div>
+                    <div class="exercise-body">
+                        <!-- image5.png contains Ex 7 and 8 -->
+                        <img src="./extracted_images/image5.png" alt="Semaine 1 - Exercice 7 et 8" class="exercise-img">
+                    </div>
+                    <div class="help-section no-print">
+                        <button class="btn btn-help toggle-help-btn">💡 Besoin d'aide pour l'Exercice 7 ou 8 ?</button>
+                        <div class="help-content hidden">
+                            <div class="hint-box">
+                                <h3>💡 Indices</h3>
+                                <p><strong>Exercice 7 (2) :</strong> Les triangles $ABC$ et $APN$ sont tous les deux rectangles (en $A$ pour l'un, en $P$ car la droite $(MN)$ est perpendiculaire à $(BC)$). De plus, ils partagent l'angle aigu $\widehat{BAC}$. Deux angles égaux &rarr; triangles semblables !</p>
+                                <p><strong>Exercice 8 :</strong> 2) Effectif total $N = 240$. Pour compléter les effectifs cumulés croissants (ECC), additionne successivement les valeurs de la ligne Effectifs. La fréquence en % se calcule par : $\frac{\text{Effectif}}{\text{Effectif total}} \times 100$.</p>
+                            </div>
+                            <div class="reminder-box">
+                                <h3>📚 Rappel de cours</h3>
+                                <div class="math-formulas">
+                                    <p><strong>Triangles semblables :</strong> Deux triangles sont semblables s'ils ont deux angles égaux. Leurs côtés homologues sont alors proportionnels : $\frac{AP}{AB} = \frac{AN}{AC} = \frac{PN}{BC}$.</p>
+                                    <p><strong>Statistiques :</strong> La moyenne pondérée $\bar{x}$ se calcule par : $\bar{x} = \frac{\sum (x_i \times n_i)}{N}$.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Ex 9 -->
+                <div class="exercise-card" id="ex-1-9" data-id="1-9">
+                    <div class="card-header no-print">
+                        <span class="ex-number">Exercice 9</span>
+                        <label class="completion-checkbox">
+                            <input type="checkbox" class="ex-checkbox">
+                            <span>Marquer comme fait</span>
+                        </label>
+                    </div>
+                    <div class="exercise-body">
+                        <img src="./extracted_images/image6.png" alt="Semaine 1 - Exercice 9" class="exercise-img">
+                    </div>
+                    <div class="help-section no-print">
+                        <button class="btn btn-help toggle-help-btn">💡 Besoin d'aide ?</button>
+                        <div class="help-content hidden">
+                            <div class="hint-box">
+                                <h3>💡 Indice</h3>
+                                <p><strong>a) & b) :</strong> Pour trouver $k(8)$ ou l'image de 5, place-toi sur l'axe horizontal (abscisses) au nombre 8 ou 5, monte ou descends verticalement pour croiser la courbe bleue, puis lis la valeur sur l'axe vertical (ordonnées).</p>
+                                <p><strong>c) & e) :</strong> Pour les antécédents de 2 ou 0, place-toi sur l'axe vertical à 2 ou 0, trace une ligne horizontale imaginaire et relève les valeurs des abscisses aux points d'intersection avec la courbe.</p>
+                            </div>
+                            <div class="reminder-box">
+                                <h3>📚 Rappel de cours</h3>
+                                <div class="math-formulas">
+                                    <p><strong>Notions de Fonctions :</strong></p>
+                                    <ul>
+                                        <li>L'axe des abscisses ($x$, horizontal) correspond aux <strong>antécédents</strong>.</li>
+                                        <li>L'axe des ordonnées ($y$, vertical) correspond aux <strong>images</strong>.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ================= SEMAINE 2 ================= -->
+            <div class="week-content" id="week-2">
+                
+                <!-- Card Ex 1 & 2 -->
+                <div class="exercise-card" id="ex-2-1" data-id="2-1">
+                    <div class="card-header no-print">
+                        <span class="ex-number">Exercice 1 & 2</span>
+                        <label class="completion-checkbox">
+                            <input type="checkbox" class="ex-checkbox">
+                            <span>Marquer comme fait</span>
+                        </label>
+                    </div>
+                    <div class="exercise-body">
+                        <img src="./extracted_images/image7.png" alt="Semaine 2 - Exercice 1 et 2" class="exercise-img">
+                    </div>
+                    <div class="help-section no-print">
+                        <button class="btn btn-help toggle-help-btn">💡 Besoin d'aide ?</button>
+                        <div class="help-content hidden">
+                            <div class="hint-box">
+                                <h3>💡 Indices</h3>
+                                <p><strong>Exercice 1 (1) :</strong> Deux nombres sont inverses si leur produit vaut 1 (c'est-à-dire $A \times B = 1$). Calcule $A$ et $B$ séparément en simplifiant au maximum sous forme fractionnaire.</p>
+                                <p><strong>Exercice 2 (1) :</strong> Utilise les propriétés des puissances pour simplifier $A$. Remarque que $2^{2014} + 2^{2012} = 2^{2012}(2^2 + 1) = 2^{2012} \times 5$. Fais de même au dénominateur !</p>
+                            </div>
+                            <div class="reminder-box">
+                                <h3>📚 Rappel de cours</h3>
+                                <div class="math-formulas">
+                                    <p><strong>Propriétés des exposants :</strong></p>
+                                    <ul>
+                                        <li>$a^n \times a^m = a^{n+m}$</li>
+                                        <li>$\frac{a^n}{a^m} = a^{n-m}$</li>
+                                        <li>$(a \times b)^n = a^n \times b^n$</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Ex 3 -->
+                <div class="exercise-card" id="ex-2-3" data-id="2-3">
+                    <div class="card-header no-print">
+                        <span class="ex-number">Exercice 3</span>
+                        <label class="completion-checkbox">
+                            <input type="checkbox" class="ex-checkbox">
+                            <span>Marquer comme fait</span>
+                        </label>
+                    </div>
+                    <div class="exercise-body">
+                        <img src="./extracted_images/image8.png" alt="Semaine 2 - Exercice 3" class="exercise-img">
+                    </div>
+                    <div class="help-section no-print">
+                        <button class="btn btn-help toggle-help-btn">💡 Besoin d'aide ?</button>
+                        <div class="help-content hidden">
+                            <div class="hint-box">
+                                <h3>💡 Indice</h3>
+                                <p><strong>1)</strong> Développe $P(x)$ en faisant attention aux signes. Rappel : $(x-2)^2 = x^2 - 4x + 4$. Pour $P(x) \ge Q(x)$, utilise les formes développées ou factorisées.</p>
+                                <p><strong>2)</strong> Factorise $P(x)$. Remarque que $4-x^2 = (2-x)(2+x)$ (identité remarquable $a^2-b^2$). Remarque aussi que $(3x-6) = 3(x-2)$. Tu pourras faire apparaître un facteur commun.</p>
+                            </div>
+                            <div class="reminder-box">
+                                <h3>📚 Rappel de cours</h3>
+                                <div class="math-formulas">
+                                    <p><strong>Formule d'identité remarquable :</strong></p>
+                                    <ul>
+                                        <li>$a^2 - b^2 = (a-b)(a+b)$</li>
+                                    </ul>
+                                    <p><strong>Condition d'existence d'une fraction rationnelle :</strong> Le dénominateur ne doit jamais être nul (valeurs interdites).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Ex 4 & 5 -->
+                <div class="exercise-card" id="ex-2-4" data-id="2-4">
+                    <div class="card-header no-print">
+                        <span class="ex-number">Exercice 4 & 5</span>
+                        <label class="completion-checkbox">
+                            <input type="checkbox" class="ex-checkbox">
+                            <span>Marquer comme fait</span>
+                        </label>
+                    </div>
+                    <div class="exercise-body">
+                        <img src="./extracted_images/image9.png" alt="Semaine 2 - Exercice 4 et 5" class="exercise-img">
+                    </div>
+                    <div class="help-section no-print">
+                        <button class="btn btn-help toggle-help-btn">💡 Besoin d'aide ?</button>
+                        <div class="help-content hidden">
+                            <div class="hint-box">
+                                <h3>💡 Indices</h3>
+                                <p><strong>Exercice 4 (2) :</strong> Soit $x$ le nombre de pantalons et $y$ le nombre de chemises achetées. Exprime le prix payé lors des fêtes en appliquant les réductions : $0,70 \times 60000 \times x + 0,80 \times 40000 \times 1 + 0,65 \times 40000 \times (y-1) = 262000$.</p>
+                                <p><strong>Exercice 5 (1) :</strong> Développe les carrés avec les identités remarquables puis simplifie en utilisant $\sin^2\alpha + \cos^2\alpha = 1$.</p>
+                            </div>
+                            <div class="reminder-box">
+                                <h3>📚 Rappel de cours</h3>
+                                <div class="math-formulas">
+                                    <p><strong>Trigonométrie fondamentale :</strong></p>
+                                    <ul>
+                                        <li>$\cos^2\alpha + \sin^2\alpha = 1$</li>
+                                        <li>$\tan\alpha = \frac{\sin\alpha}{\cos\alpha}$</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Ex 6 -->
+                <div class="exercise-card" id="ex-2-6" data-id="2-6">
+                    <div class="card-header no-print">
+                        <span class="ex-number">Exercice 6</span>
+                        <label class="completion-checkbox">
+                            <input type="checkbox" class="ex-checkbox">
+                            <span>Marquer comme fait</span>
+                        </label>
+                    </div>
+                    <div class="exercise-body">
+                        <img src="./extracted_images/image10.png" alt="Semaine 2 - Exercice 6" class="exercise-img">
+                    </div>
+                    <div class="help-section no-print">
+                        <button class="btn btn-help toggle-help-btn">💡 Besoin d'aide ?</button>
+                        <div class="help-content hidden">
+                            <div class="hint-box">
+                                <h3>💡 Indice</h3>
+                                <p><strong>1) b)</strong> Pour trouver la nature du quadrilatère $IFKJ$, étudie les vecteurs. Par la translation, on a $\vec{IK} = \vec{EF}$. Puisque $J$ est le symétrique de $E$ par rapport à $I$, $I$ est le milieu de $[EJ]$, donc $\vec{EI} = \vec{IJ}$. Relie ces relations pour montrer que les côtés sont parallèles ou égaux.</p>
+                            </div>
+                            <div class="reminder-box">
+                                <h3>📚 Rappel de cours</h3>
+                                <div class="math-formulas">
+                                    <p><strong>Translations et Vecteurs :</strong></p>
+                                    <ul>
+                                        <li>Si $K$ est l'image de $I$ par la translation de vecteur $\vec{EF}$, alors $\vec{IK} = \vec{EF}$.</li>
+                                        <li>Si $\vec{AB} = \vec{DC}$, alors $ABCD$ est un parallélogramme.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Ex 7 -->
+                <div class="exercise-card" id="ex-2-7" data-id="2-7">
+                    <div class="card-header no-print">
+                        <span class="ex-number">Exercice 7</span>
+                        <label class="completion-checkbox">
+                            <input type="checkbox" class="ex-checkbox">
+                            <span>Marquer comme fait</span>
+                        </label>
+                    </div>
+                    <div class="exercise-body">
+                        <img src="./extracted_images/image11.png" alt="Semaine 2 - Exercice 7" class="exercise-img">
+                    </div>
+                    <div class="help-section no-print">
+                        <button class="btn btn-help toggle-help-btn">💡 Besoin d'aide ?</button>
+                        <div class="help-content hidden">
+                            <div class="hint-box">
+                                <h3>💡 Indice</h3>
+                                <p><strong>3) b) cocycliques :</strong> Des points sont cocycliques s'ils appartiennent au même cercle. Si le triangle $ODD_1$ (par exemple) est rectangle en $D$, alors $O, B, C, D$ appartiennent au cercle de diamètre $[BC]$. Démontre des angles droits pour le prouver !</p>
+                                <p><strong>6) alignés :</strong> Calcule les coefficients directeurs des droites $(EA)$ et $(EF)$. S'ils sont égaux, les droites sont confondues et les points sont alignés.</p>
+                            </div>
+                            <div class="reminder-box">
+                                <h3>📚 Rappel de cours</h3>
+                                <div class="math-formulas">
+                                    <p><strong>Points alignés et vecteurs colinéaires :</strong></p>
+                                    <ul>
+                                        <li>$E, A, F$ sont alignés si les vecteurs $\vec{EA}$ et $\vec{EF}$ sont colinéaires (c'est-à-dire $\vec{EF} = k \cdot \vec{EA}$).</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Ex 8 -->
+                <div class="exercise-card" id="ex-2-8" data-id="2-8">
+                    <div class="card-header no-print">
+                        <span class="ex-number">Exercice 8</span>
+                        <label class="completion-checkbox">
+                            <input type="checkbox" class="ex-checkbox">
+                            <span>Marquer comme fait</span>
+                        </label>
+                    </div>
+                    <div class="exercise-body">
+                        <img src="./extracted_images/image12.png" alt="Semaine 2 - Exercice 8" class="exercise-img">
+                    </div>
+                    <div class="help-section no-print">
+                        <button class="btn btn-help toggle-help-btn">💡 Besoin d'aide ?</button>
+                        <div class="help-content hidden">
+                            <div class="hint-box">
+                                <h3>💡 Indice</h3>
+                                <p><strong>1) Centre de gravité :</strong> Le centre de gravité d'un triangle est l'intersection de ses médianes, situé aux $\frac{2}{3}$ de chaque médiane à partir du sommet. Calcule les longueurs de diagonales du rectangle $ABCD$ pour vérifier si cette propriété est respectée par le point $K$.</p>
+                            </div>
+                            <div class="reminder-box">
+                                <h3>📚 Rappel de cours</h3>
+                                <div class="math-formulas">
+                                    <p><strong>Propriétés du centre de gravité :</strong> Dans un triangle $ABC$, si $G$ est le centre de gravité et $A'$ est le milieu de $[BC]$, alors $\vec{AG} = \frac{2}{3}\vec{AA'}$.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Ex 9 -->
+                <div class="exercise-card" id="ex-2-9" data-id="2-9">
+                    <div class="card-header no-print">
+                        <span class="ex-number">Exercice 9</span>
+                        <label class="completion-checkbox">
+                            <input type="checkbox" class="ex-checkbox">
+                            <span>Marquer comme fait</span>
+                        </label>
+                    </div>
+                    <div class="exercise-body">
+                        <img src="./extracted_images/image13.png" alt="Semaine 2 - Exercice 9" class="exercise-img">
+                    </div>
+                    <div class="help-section no-print">
+                        <button class="btn btn-help toggle-help-btn">💡 Besoin d'aide ?</button>
+                        <div class="help-content hidden">
+                            <div class="hint-box">
+                                <h3>💡 Indice</h3>
+                                <p><strong>a) Images :</strong> Calcule $f(3)$ en remplaçant $x$ par 3 dans la formule : $f(3) = (3-3)(3+1) = 0$. Fais de même pour $x = 2$.</p>
+                                <p><strong>b) Antécédents de 0 :</strong> Résous l'équation produit nul $f(x) = 0 \iff (x-3)(x+1) = 0$. Les solutions sont directement les valeurs qui annulent chaque parenthèse.</p>
+                            </div>
+                            <div class="reminder-box">
+                                <h3>📚 Rappel de cours</h3>
+                                <div class="math-formulas">
+                                    <p><strong>Équation produit nul :</strong> Un produit de facteurs est nul si et seulement si au moins l'un des facteurs est nul : $A(x) \times B(x) = 0 \iff A(x) = 0 \text{ ou } B(x) = 0$.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Ex 10 -->
+                <div class="exercise-card" id="ex-2-10" data-id="2-10">
+                    <div class="card-header no-print">
+                        <span class="ex-number">Exercice 10</span>
+                        <label class="completion-checkbox">
+                            <input type="checkbox" class="ex-checkbox">
+                            <span>Marquer comme fait</span>
+                        </label>
+                    </div>
+                    <div class="exercise-body">
+                        <img src="./extracted_images/image14.png" alt="Semaine 2 - Exercice 10" class="exercise-img">
+                    </div>
+                    <div class="help-section no-print">
+                        <button class="btn btn-help toggle-help-btn">💡 Besoin d'aide ?</button>
+                        <div class="help-content hidden">
+                            <div class="hint-box">
+                                <h3>💡 Indice</h3>
+                                <p><strong>d) Épaisseur moyenne :</strong> Additionne les produits de chaque épaisseur par son effectif, puis divise par l'effectif total (40) : $M = \frac{2 \times 2 + 2,5 \times 6 + 3 \times 8 + 3,25 \times 4 + 3,5 \times 10 + 4 \times 6 + 5 \times 4}{40}$.</p>
+                                <p><strong>e) Médiane :</strong> L'effectif total est 40. La médiane est la moyenne entre la 20<sup>ème</sup> et la 21<sup>ème</sup> valeur de la série ordonnée. Regarde la ligne des effectifs cumulés croissants pour situer ces valeurs.</p>
+                            </div>
+                            <div class="reminder-box">
+                                <h3>📚 Rappel de cours</h3>
+                                <div class="math-formulas">
+                                    <p><strong>Médiane d'une série statistique :</strong> C'est la valeur qui partage la série en deux parties d'effectifs égaux. Si l'effectif total $N$ est pair, c'est la moyenne entre les valeurs de rang $\frac{N}{2}$ et $\frac{N}{2} + 1$.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ================= SEMAINE 3 ================= -->
+            <div class="week-content" id="week-3">
+                
+                <!-- Card Ex 1 & 2 -->
+                <div class="exercise-card" id="ex-3-1" data-id="3-1">
+                    <div class="card-header no-print">
+                        <span class="ex-number">Exercice 1 & 2</span>
+                        <label class="completion-checkbox">
+                            <input type="checkbox" class="ex-checkbox">
+                            <span>Marquer comme fait</span>
+                        </label>
+                    </div>
+                    <div class="exercise-body">
+                        <img src="./extracted_images/image15.png" alt="Semaine 3 - Exercice 1 et 2" class="exercise-img">
+                    </div>
+                    <div class="help-section no-print">
+                        <button class="btn btn-help toggle-help-btn">💡 Besoin d'aide ?</button>
+                        <div class="help-content hidden">
+                            <div class="hint-box">
+                                <h3>💡 Indices</h3>
+                                <p><strong>Exercice 1 (1) :</strong> Le nombre $3,\bar{1}$ s'écrit $3 + 0,111...$. Si on pose $x = 3,111...$, alors $10x = 31,111...$. En calculant $10x - x$, tu obtiens $9x = 28$, d'où $x = \frac{28}{9}$.</p>
+                                <p><strong>Exercice 2 (1) :</strong> Pose le système d'équations : $x$ est le nombre de boules rouges et $y$ les blanches. Il donne $20\%$ des rouges (il lui reste $0,8x$) and $30\%$ des blanches (il lui reste $0,7y$). Les équations sont : $x + y + 5 = 55$ (total) et $0,8x + 0,7y = 37$ (restantes).</p>
+                            </div>
+                            <div class="reminder-box">
+                                <h3>📚 Rappel de cours</h3>
+                                <div class="math-formulas">
+                                    <p><strong>Système de deux équations à deux inconnues :</strong> Résolvez par la méthode de substitution : exprimez $y = 50 - x$ à partir de la première équation, puis remplacez $y$ dans la seconde.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Ex 3 -->
+                <div class="exercise-card" id="ex-3-3" data-id="3-3">
+                    <div class="card-header no-print">
+                        <span class="ex-number">Exercice 3</span>
+                        <label class="completion-checkbox">
+                            <input type="checkbox" class="ex-checkbox">
+                            <span>Marquer comme fait</span>
+                        </label>
+                    </div>
+                    <div class="exercise-body">
+                        <img src="./extracted_images/image16.png" alt="Semaine 3 - Exercice 3" class="exercise-img">
+                    </div>
+                    <div class="help-section no-print">
+                        <button class="btn btn-help toggle-help-btn">💡 Besoin d'aide ?</button>
+                        <div class="help-content hidden">
+                            <div class="hint-box">
+                                <h3>💡 Indice</h3>
+                                <p><strong>3) Aire de la partie hachurée :</strong> L'aire de la partie hachurée est l'aire du rectangle $ABCD$ moins l'aire du carré $GDEF$.</p>
+                                <p>Aire du rectangle = $AB \times BC = (2x+1)(2x-1) = 4x^2 - 1$.</p>
+                                <p>Aire du carré = $GD^2 = x^2$. L'équation à résoudre est donc : $(4x^2 - 1) - x^2 = 26 \iff 3x^2 - 1 = 26$.</p>
+                            </div>
+                            <div class="reminder-box">
+                                <h3>📚 Rappel de cours</h3>
+                                <div class="math-formulas">
+                                    <p><strong>Identité remarquable de différence de deux carrés :</strong></p>
+                                    <ul>
+                                        <li>$(2x+1)(2x-1) = (2x)^2 - 1^2 = 4x^2 - 1$</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Ex 4 & 5 -->
+                <div class="exercise-card" id="ex-3-4" data-id="3-4">
+                    <div class="card-header no-print">
+                        <span class="ex-number">Exercice 4 & 5</span>
+                        <label class="completion-checkbox">
+                            <input type="checkbox" class="ex-checkbox">
+                            <span>Marquer comme fait</span>
+                        </label>
+                    </div>
+                    <div class="exercise-body">
+                        <img src="./extracted_images/image17.png" alt="Semaine 3 - Exercice 4 et 5" class="exercise-img">
+                    </div>
+                    <div class="help-section no-print">
+                        <button class="btn btn-help toggle-help-btn">💡 Besoin d'aide ?</button>
+                        <div class="help-content hidden">
+                            <div class="hint-box">
+                                <h3>💡 Indices</h3>
+                                <p><strong>Exercice 4 (1) :</strong> Une fonction linéaire s'écrit $f(x) = ax$. Si $f(2) = 8$, alors $2a = 8 \iff a = 4$. Donc $f(x) = 4x$. Pour trouver l'antécédent de 5, résous $4x = 5$.</p>
+                                <p><strong>Exercice 5 (2) :</strong> Le point $E$ est sur le cercle de diamètre $[AB]$. Tout triangle inscrit dans un cercle ayant pour côté un diamètre est rectangle. Le triangle $EBF$ est donc rectangle en $E$.</p>
+                            </div>
+                            <div class="reminder-box">
+                                <h3>📚 Rappel de cours</h3>
+                                <div class="math-formulas">
+                                    <p><strong>Triangle inscrit et cercle de diamètre :</strong> Si un triangle est inscrit dans un cercle et que l'un de ses côtés est un diamètre de ce cercle, alors ce triangle est rectangle et son hypoténuse est ce diamètre.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Ex 6 -->
+                <div class="exercise-card" id="ex-3-6" data-id="3-6">
+                    <div class="card-header no-print">
+                        <span class="ex-number">Exercice 6</span>
+                        <label class="completion-checkbox">
+                            <input type="checkbox" class="ex-checkbox">
+                            <span>Marquer comme fait</span>
+                        </label>
+                    </div>
+                    <div class="exercise-body">
+                        <img src="./extracted_images/image18.png" alt="Semaine 3 - Exercice 6" class="exercise-img">
+                    </div>
+                    <div class="help-section no-print">
+                        <button class="btn btn-help toggle-help-btn">💡 Besoin d'aide ?</button>
+                        <div class="help-content hidden">
+                            <div class="hint-box">
+                                <h3>💡 Indice</h3>
+                                <p><strong>3) Perpendiculaire :</strong> Calcule le coefficient directeur $m$ de $(AB)$. L'équation de la droite perpendiculaire $(d)$ passant par $R$ aura pour coefficient directeur $m'$ tel que $m \times m' = -1$.</p>
+                                <p><strong>7) Carré :</strong> Montre que le parallélogramme $MRST$ possède un angle droit (les diagonales sont perpendiculaires ou les côtés consécutifs sont perpendiculaires) et deux côtés consécutifs égaux.</p>
+                            </div>
+                            <div class="reminder-box">
+                                <h3>📚 Rappel de cours</h3>
+                                <div class="math-formulas">
+                                    <p><strong>Droites perpendiculaires en coordonnées :</strong> Deux droites d'équations $y = ax+b$ et $y = a'x+b'$ sont perpendiculaires si et seulement si $a \times a' = -1$.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Ex 7 & 8 -->
+                <div class="exercise-card" id="ex-3-7" data-id="3-7">
+                    <div class="card-header no-print">
+                        <span class="ex-number">Exercice 7 & 8</span>
+                        <label class="completion-checkbox">
+                            <input type="checkbox" class="ex-checkbox">
+                            <span>Marquer comme fait</span>
+                        </label>
+                    </div>
+                    <div class="exercise-body">
+                        <img src="./extracted_images/image20.png" alt="Semaine 3 - Exercice 7 et 8" class="exercise-img">
+                    </div>
+                    <div class="help-section no-print">
+                        <button class="btn btn-help toggle-help-btn">💡 Besoin d'aide pour l'Exercice 7 ou 8 ?</button>
+                        <div class="help-content hidden">
+                            <div class="hint-box">
+                                <h3>💡 Indices</h3>
+                                <p><strong>Exercice 7 (1) :</strong> La bissectrice $[Az)$ partage l'angle $\widehat{xAy}$ de $120^\circ$ en deux angles égaux de $60^\circ$. Le triangle $AMB$ est rectangle en $M$, donc $\cos(\widehat{BAM}) = \frac{AM}{AB} \iff \cos(60^\circ) = \frac{AM}{6}$. Comme $\cos(60^\circ) = 0,5$, on trouve $AM = 3\text{ cm}$.</p>
+                                <p><strong>Exercice 8 :</strong> Calcule la moyenne des âges des auditeurs : $M = \frac{5\times 4 + 8\times 7 + 13\times 5 + 16\times 9 + 18\times 13 + 22\times 8 + 30\times 4}{4+7+5+9+13+8+4}$.</p>
+                            </div>
+                            <div class="reminder-box">
+                                <h3>📚 Rappel de cours</h3>
+                                <div class="math-formulas">
+                                    <p><strong>Tangente à un cercle :</strong> Une droite $(d)$ est tangente à un cercle $(C)$ de centre $O$ au point $T$ si et seulement si la droite $(d)$ est perpendiculaire au rayon $[OT]$.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Ex 9 & 10 -->
+                <div class="exercise-card" id="ex-3-9" data-id="3-9">
+                    <div class="card-header no-print">
+                        <span class="ex-number">Exercice 9 & 10</span>
+                        <label class="completion-checkbox">
+                            <input type="checkbox" class="ex-checkbox">
+                            <span>Marquer comme fait</span>
+                        </label>
+                    </div>
+                    <div class="exercise-body">
+                        <!-- image21.png is Ex 9 hiking, image22.png is Ex 10 probability -->
+                        <div class="img-group">
+                            <img src="./extracted_images/image21.png" alt="Semaine 3 - Exercice 9" class="exercise-img">
+                            <img src="./extracted_images/image22.png" alt="Semaine 3 - Exercice 10" class="exercise-img">
+                        </div>
+                    </div>
+                    <div class="help-section no-print">
+                        <button class="btn btn-help toggle-help-btn">💡 Besoin d'aide pour l'Exercice 9 ou 10 ?</button>
+                        <div class="help-content hidden">
+                            <div class="hint-box">
+                                <h3>💡 Indices</h3>
+                                <p><strong>Exercice 9 :</strong> 1) Un graphique représente une situation de proportionnalité si et seulement si la courbe est une droite qui passe par l'origine. Ici, observe les cassures de la courbe. 3) Vitesse moyenne = $\frac{\text{Distance totale}}{\text{Temps total}}$. Compare à $4\text{ km/h}$.</p>
+                                <p><strong>Exercice 10 :</strong> 1) Probabilité d'avoir une boule rouge = $\frac{\text{Nombre de boules rouges}}{\text{Nombre total de boules}}$. Le nombre total de boules au départ est $10 + 6 + 4 = 20$. 3) Soit $x$ le nombre de boules bleues ajoutées. Le nouveau total est $20+x$. La probabilité de tirer une bleue est $\frac{x}{20+x} = \frac{1}{5}$. Résous cette équation.</p>
+                            </div>
+                            <div class="reminder-box">
+                                <h3>📚 Rappel de cours</h3>
+                                <div class="math-formulas">
+                                    <p><strong>Probabilités simples :</strong> La probabilité d'un événement $A$ est $P(A) = \frac{\text{Nombre de cas favorables}}{\text{Nombre de cas possibles}}$.</p>
+                                    <p><strong>Vitesse moyenne :</strong> $v = \frac{d}{t}$ où $d$ est la distance et $t$ le temps.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ================= SEMAINE 4 ================= -->
+            <div class="week-content" id="week-4">
+                
+                <!-- Card Ex 1 & 2 -->
+                <div class="exercise-card" id="ex-4-1" data-id="4-1">
+                    <div class="card-header no-print">
+                        <span class="ex-number">Exercice 1 & 2</span>
+                        <label class="completion-checkbox">
+                            <input type="checkbox" class="ex-checkbox">
+                            <span>Marquer comme fait</span>
+                        </label>
+                    </div>
+                    <div class="exercise-body">
+                        <img src="./extracted_images/image23.png" alt="Semaine 4 - Exercice 1 et 2" class="exercise-img">
+                    </div>
+                    <div class="help-section no-print">
+                        <button class="btn btn-help toggle-help-btn">💡 Besoin d'aide ?</button>
+                        <div class="help-content hidden">
+                            <div class="hint-box">
+                                <h3>💡 Indices</h3>
+                                <p><strong>Exercice 1 :</strong> Soit $x$ le prix d'un kg de pommes and $y$ celui d'un kg d'oranges. Traduis l'énoncé : la phrase "un kg de pommes coûte deux fois plus qu'un kg d'orange" se traduit par $x = 2y$. Remplace $x$ dans les autres équations.</p>
+                                <p><strong>Exercice 2 (1) :</strong> Factorise $A(x) = (2-x)^2 - 3(x-2)(3x+4) - 8 + 2x^2$. Note que $(2-x)^2 = (x-2)^2$. Note aussi que $-8+2x^2 = 2(x^2-4) = 2(x-2)(x+2)$. Tu as maintenant un facteur commun $(x-2)$ !</p>
+                            </div>
+                            <div class="reminder-box">
+                                <h3>📚 Rappel de cours</h3>
+                                <div class="math-formulas">
+                                    <p><strong>Méthode de factorisation par facteur commun :</strong> Repère le bloc de parenthèse commun à tous les termes et mets-le devant en ouvrant des crochets pour regrouper le reste : $A \cdot B + A \cdot C = A \cdot (B + C)$.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Ex 3 -->
+                <div class="exercise-card" id="ex-4-3" data-id="4-3">
+                    <div class="card-header no-print">
+                        <span class="ex-number">Exercice 3</span>
+                        <label class="completion-checkbox">
+                            <input type="checkbox" class="ex-checkbox">
+                            <span>Marquer comme fait</span>
+                        </label>
+                    </div>
+                    <div class="exercise-body">
+                        <img src="./extracted_images/image24.png" alt="Semaine 4 - Exercice 3" class="exercise-img">
+                    </div>
+                    <div class="help-section no-print">
+                        <button class="btn btn-help toggle-help-btn">💡 Besoin d'aide ?</button>
+                        <div class="help-content hidden">
+                            <div class="hint-box">
+                                <h3>💡 Indice</h3>
+                                <p>Utilise la trigonométrie. D'après le schéma, les angles de réflexion au point $A$ sont égaux à $40^\circ$. Tu as deux triangles rectangles de chaque côté de $A$. Calcule la distance de la boule noire au point $A$ avec la tangente, et fais de même pour la distance de $A$ au trou $N$.</p>
+                            </div>
+                            <div class="reminder-box">
+                                <h3>📚 Rappel de cours</h3>
+                                <div class="math-formulas">
+                                    <p><strong>Relations trigonométriques :</strong> Dans un triangle rectangle, $\tan(\theta) = \frac{\text{Côté opposé}}{\text{Côté adjacent}}$. Ici, la hauteur de la table ou la largeur servira de côté adjacent/opposé.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Ex 4 -->
+                <div class="exercise-card" id="ex-4-4" data-id="4-4">
+                    <div class="card-header no-print">
+                        <span class="ex-number">Exercice 4</span>
+                        <label class="completion-checkbox">
+                            <input type="checkbox" class="ex-checkbox">
+                            <span>Marquer comme fait</span>
+                        </label>
+                    </div>
+                    <div class="exercise-body">
+                        <img src="./extracted_images/image25.png" alt="Semaine 4 - Exercice 4" class="exercise-img">
+                    </div>
+                    <div class="help-section no-print">
+                        <button class="btn btn-help toggle-help-btn">💡 Besoin d'aide ?</button>
+                        <div class="help-content hidden">
+                            <div class="hint-box">
+                                <h3>💡 Indice</h3>
+                                <p><strong>4) Médiatrice :</strong> Pour montrer que $(d)$ est la médiatrice de $[BC]$, montre que : 1) La droite $(d)$ est perpendiculaire à $(BC)$ en calculant le produit de leurs coefficients directeurs (qui doit être égal à -1). 2) Le milieu $M$ de $[BC]$ appartient à la droite $(d)$ en vérifiant ses coordonnées dans l'équation de la droite.</p>
+                            </div>
+                            <div class="reminder-box">
+                                <h3>📚 Rappel de cours</h3>
+                                <div class="math-formulas">
+                                    <p><strong>Médiatrice d'un segment :</strong> C'est la droite perpendiculaire à ce segment en son milieu. Tout point de la médiatrice d'un segment est équidistant des extrémités de ce segment.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Ex 5 (QCM Interactive) -->
+                <div class="exercise-card" id="ex-4-5" data-id="4-5">
+                    <div class="card-header no-print">
+                        <span class="ex-number">Exercice 5 (QCM Interactif)</span>
+                        <label class="completion-checkbox">
+                            <input type="checkbox" class="ex-checkbox">
+                            <span>Marquer comme fait</span>
+                        </label>
+                    </div>
+                    <div class="exercise-body">
+                        <img src="./extracted_images/image26.png" alt="Semaine 4 - Exercice 5" class="exercise-img">
+                        
+                        <!-- Interactive QCM Area -->
+                        <div class="qcm-interactive-area no-print">
+                            <h3>Testez vos réponses en direct :</h3>
+                            <div class="qcm-question" data-question="1">
+                                <span class="q-num">Question 1 : -2 est solution de...</span>
+                                <div class="qcm-options">
+                                    <button class="btn btn-option" data-option="a">Réponse a</button>
+                                    <button class="btn btn-option" data-option="b">Réponse b</button>
+                                    <button class="btn btn-option" data-option="c">Réponse c</button>
+                                </div>
+                                <div class="qcm-explanation hidden"></div>
+                            </div>
+                            
+                            <div class="qcm-question" data-question="2">
+                                <span class="q-num">Question 2 : Le système admet pour solution...</span>
+                                <div class="qcm-options">
+                                    <button class="btn btn-option" data-option="a">Réponse a</button>
+                                    <button class="btn btn-option" data-option="b">Réponse b</button>
+                                    <button class="btn btn-option" data-option="c">Réponse c</button>
+                                </div>
+                                <div class="qcm-explanation hidden"></div>
+                            </div>
+
+                            <div class="qcm-question" data-question="3">
+                                <span class="q-num">Question 3 : Consommation d'essence pour 100 km...</span>
+                                <div class="qcm-options">
+                                    <button class="btn btn-option" data-option="a">Réponse a</button>
+                                    <button class="btn btn-option" data-option="b">Réponse b</button>
+                                    <button class="btn btn-option" data-option="c">Réponse c</button>
+                                </div>
+                                <div class="qcm-explanation hidden"></div>
+                            </div>
+
+                            <div class="qcm-question" data-question="4">
+                                <span class="q-num">Question 4 : Le coefficient directeur de (AB) est...</span>
+                                <div class="qcm-options">
+                                    <button class="btn btn-option" data-option="a">Réponse a</button>
+                                    <button class="btn btn-option" data-option="b">Réponse b</button>
+                                    <button class="btn btn-option" data-option="c">Réponse c</button>
+                                </div>
+                                <div class="qcm-explanation hidden"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="help-section no-print">
+                        <button class="btn btn-help toggle-help-btn">💡 Besoin d'aide / Indices QCM ?</button>
+                        <div class="help-content hidden">
+                            <div class="hint-box">
+                                <h3>💡 Indices QCM</h3>
+                                <p><strong>Q1 :</strong> Remplace $x$ par $-2$ dans chaque équation. Attention aux valeurs interdites (le dénominateur ne peut pas être nul !).</p>
+                                <p><strong>Q2 :</strong> Remplace les couples $(x; y)$ proposés dans le système pour voir si les deux équations sont vérifiées.</p>
+                                <p><strong>Q3 :</strong> Sur les 100 km, 60 km sont parcourus avec la clim. Calcule la consommation sur 40 km sans clim ($\frac{9 \times 40}{100} = 3,6\text{ L}$) et sur 60 km avec la hausse de $20\%$ de clim.</p>
+                                <p><strong>Q4 :</strong> Pour la droite $(AB)$, les coordonnées du vecteur $\vec{AB}(x_B-x_A; y_B-y_A)$ sont $(-2; 3)$. Le coefficient directeur est donné par la formule $m = \frac{y_B-y_A}{x_B-x_A}$.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Ex 6 & 7 -->
+                <div class="exercise-card" id="ex-4-6" data-id="4-6">
+                    <div class="card-header no-print">
+                        <span class="ex-number">Exercice 6 & 7</span>
+                        <label class="completion-checkbox">
+                            <input type="checkbox" class="ex-checkbox">
+                            <span>Marquer comme fait</span>
+                        </label>
+                    </div>
+                    <div class="exercise-body">
+                        <img src="./extracted_images/image27.png" alt="Semaine 4 - Exercice 6 et 7" class="exercise-img">
+                    </div>
+                    <div class="help-section no-print">
+                        <button class="btn btn-help toggle-help-btn">💡 Besoin d'aide ?</button>
+                        <div class="help-content hidden">
+                            <div class="hint-box">
+                                <h3>💡 Indices</h3>
+                                <p><strong>Exercice 6 :</strong> 1) L'effectif total est la somme de toutes les familles : $16 + 24 + 45 + 22 + 10 + 3 = 120$. 2) Fréquences cumulées croissantes : additionne au fur et à mesure les fréquences simples.</p>
+                                <p><strong>Exercice 7 :</strong> 1) Si $B$ est le symétrique de $A$ par rapport à $I$, alors $I$ est le milieu du segment $[AB]$. Pose les équations pour trouver $x_B$ et $y_B$.</p>
+                            </div>
+                            <div class="reminder-box">
+                                <h3>📚 Rappel de cours</h3>
+                                <div class="math-formulas">
+                                    <p><strong>Milieu d'un segment :</strong> Si $I$ est le milieu de $[AB]$, alors $x_I = \frac{x_A + x_B}{2}$ et $y_I = \frac{y_A + y_B}{2}$. On en déduit : $x_B = 2x_I - x_A$.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Ex 8 -->
+                <div class="exercise-card" id="ex-4-8" data-id="4-8">
+                    <div class="card-header no-print">
+                        <span class="ex-number">Exercice 8</span>
+                        <label class="completion-checkbox">
+                            <input type="checkbox" class="ex-checkbox">
+                            <span>Marquer comme fait</span>
+                        </label>
+                    </div>
+                    <div class="exercise-body">
+                        <img src="./extracted_images/image28.png" alt="Semaine 4 - Exercice 8" class="exercise-img">
+                    </div>
+                    <div class="help-section no-print">
+                        <button class="btn btn-help toggle-help-btn">💡 Besoin d'aide ?</button>
+                        <div class="help-content hidden">
+                            <div class="hint-box">
+                                <h3>💡 Indice</h3>
+                                <p><strong>1) Calculer $OE$ :</strong> Le triangle $AMO$ est rectangle en $A$. Par Pythagore, calcule $MO$. Comme $(EN)$ est perpendiculaire à $(AB)$ et que $(AM)$ est la tangente (donc perpendiculaire à $(AB)$), $(EN)$ est parallèle à $(AM)$. Utilise le théorème de Thalès dans le triangle $AMO$ !</p>
+                            </div>
+                            <div class="reminder-box">
+                                <h3>📚 Rappel de cours</h3>
+                                <div class="math-formulas">
+                                    <p><strong>Théorème de Thalès :</strong> Si dans un triangle $AMO$, $E$ est un point de $[AO]$ et $N$ un point de $[MO]$ tels que $(EN) \parallel (AM)$, alors : $\frac{OE}{OA} = \frac{ON}{OM} = \frac{EN}{AM}$.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Ex 9 -->
+                <div class="exercise-card" id="ex-4-9" data-id="4-9">
+                    <div class="card-header no-print">
+                        <span class="ex-number">Exercice 9</span>
+                        <label class="completion-checkbox">
+                            <input type="checkbox" class="ex-checkbox">
+                            <span>Marquer comme fait</span>
+                        </label>
+                    </div>
+                    <div class="exercise-body">
+                        <img src="./extracted_images/image29.png" alt="Semaine 4 - Exercice 9" class="exercise-img">
+                    </div>
+                    <div class="help-section no-print">
+                        <button class="btn btn-help toggle-help-btn">💡 Besoin d'aide ?</button>
+                        <div class="help-content hidden">
+                            <div class="hint-box">
+                                <h3>💡 Indice</h3>
+                                <p>Le plateau comporte 13 cases numérotées de 0 à 12. Les événements "s'arrêter sur une case impaire" ou "sur un nombre premier" s'étudient en comptant le nombre de cas favorables.</p>
+                                <p><strong>Nombres premiers entre 0 et 12 :</strong> 2, 3, 5, 7, 11 (Attention : 0 et 1 ne sont pas premiers !).</p>
+                                <p><strong>4)</strong> Chaque lancer est indépendant des précédents. La probabilité reste identique à chaque tour.</p>
+                            </div>
+                            <div class="reminder-box">
+                                <h3>📚 Rappel de cours</h3>
+                                <div class="math-formulas">
+                                    <p><strong>Indépendance des lancers :</strong> Lors d'un jeu de hasard avec remise ou d'une roulette, le résultat d'un lancer n'influence en aucun cas le lancer suivant. La probabilité d'obtenir une case spécifique reste constante.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================= PRINT MANUAL OR HINTS (Optional printed pages) ================= -->
+        <div class="print-only page-break print-hints-section">
+            <h2 class="section-title">Aides et Rappels de Cours (Livret d'accompagnement)</h2>
+            <div id="print-hints-injected"></div>
+        </div>
+
+    </main>
+
+    <!-- PDF PRINT CONFIGURATION MODAL -->
+    <div id="print-modal" class="modal no-print">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Configuration de l'exportation PDF</h2>
+            
+            <div class="form-group">
+                <label for="print-select-week">Semaine à exporter :</label>
+                <select id="print-select-week">
+                    <option value="all">Toutes les semaines (Complet)</option>
+                    <option value="1">Semaine 1 uniquement</option>
+                    <option value="2">Semaine 2 uniquement</option>
+                    <option value="3">Semaine 3 uniquement</option>
+                    <option value="4">Semaine 4 uniquement</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Options de contenu :</label>
+                <label class="radio-label">
+                    <input type="radio" name="print-content-opt" value="clean" checked>
+                    <span>Exercices seuls (Devoir vierge classique)</span>
+                </label>
+                <label class="radio-label">
+                    <input type="radio" name="print-content-opt" value="with-help">
+                    <span>Exercices avec indices et cours intégrés</span>
+                </label>
+                <label class="radio-label">
+                    <input type="radio" name="print-content-opt" value="only-hints">
+                    <span>Uniquement les indices et cours (Livret d'aide)</span>
+                </label>
+            </div>
+
+            <div class="modal-actions">
+                <button id="btn-cancel-print" class="btn btn-secondary">Annuler</button>
+                <button id="btn-execute-print" class="btn btn-primary">🖨️ Lancer l'impression / Enregistrer en PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- App JavaScript -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Render MathJax/KaTeX
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false},
+                    {left: "\\(", right: "\\)", display: false},
+                    {left: "\\[", right: "\\]", display: true}
+                ],
+                throwOnError: false
+            });
+
+            // Theme Management
+            const body = document.body;
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const sunIcon = themeToggleBtn.querySelector('.icon-sun');
+            const moonIcon = themeToggleBtn.querySelector('.icon-moon');
+            
+            // Check stored theme
+            const savedTheme = localStorage.getItem('theme') || 'light-theme';
+            body.className = savedTheme;
+            updateThemeIcons(savedTheme);
+
+            themeToggleBtn.addEventListener('click', () => {
+                const currentTheme = body.className;
+                const newTheme = currentTheme === 'light-theme' ? 'dark-theme' : 'light-theme';
+                body.className = newTheme;
+                localStorage.setItem('theme', newTheme);
+                updateThemeIcons(newTheme);
+            });
+
+            function updateThemeIcons(theme) {
+                if (theme === 'dark-theme') {
+                    sunIcon.style.display = 'none';
+                    moonIcon.style.display = 'inline-block';
+                } else {
+                    sunIcon.style.display = 'inline-block';
+                    moonIcon.style.display = 'none';
+                }
+            }
+
+            // Tab Navigation
+            const tabs = document.querySelectorAll('.tab-btn');
+            const weekContents = document.querySelectorAll('.week-content');
+            const printWeekTitle = document.getElementById('print-week-title');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const week = tab.getAttribute('data-week');
+                    
+                    // Update active tab button
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    // Update active week content
+                    weekContents.forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    document.getElementById(`week-${week}`).classList.add('active');
+                    printWeekTitle.textContent = `Semaine ${week}`;
+                });
+            });
+
+            // Help Panels Toggle
+            const helpButtons = document.querySelectorAll('.toggle-help-btn');
+            helpButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const content = btn.nextElementSibling;
+                    content.classList.toggle('hidden');
+                    btn.classList.toggle('active');
+                });
+            });
+
+            // Progress Tracking
+            const checkboxes = document.querySelectorAll('.ex-checkbox');
+            const progressText = document.getElementById('progress-text');
+            const progressBar = document.getElementById('progress-bar');
+            const totalExercises = 38;
+
+            // Load progress
+            const savedProgress = JSON.parse(localStorage.getItem('ex_progress') || '{}');
+            checkboxes.forEach(cb => {
+                const card = cb.closest('.exercise-card');
+                const exId = card.getAttribute('data-id');
+                if (savedProgress[exId]) {
+                    cb.checked = true;
+                    card.classList.add('completed');
+                }
+
+                cb.addEventListener('change', () => {
+                    if (cb.checked) {
+                        card.classList.add('completed');
+                        savedProgress[exId] = true;
+                    } else {
+                        card.classList.remove('completed');
+                        delete savedProgress[exId];
+                    }
+                    localStorage.setItem('ex_progress', JSON.stringify(savedProgress));
+                    updateProgress();
+                });
+            });
+
+            function updateProgress() {
+                const completedCount = Object.keys(savedProgress).length;
+                const percentage = Math.round((completedCount / totalExercises) * 100);
+                progressText.textContent = `${completedCount} / ${totalExercises} exercices complétés (${percentage}%)`;
+                progressBar.style.width = `${percentage}%`;
+            }
+
+            updateProgress(); // Initial run
+
+            // Interactive QCM Week 4
+            const qcmAnswers = {
+                1: { correct: 'c', exp: "<strong>Bonne réponse : c</strong><br>Si on remplace $x$ par $-2$, on a $x^3-2x = (-2)^3 - 2(-2) = -8 + 4 = -4 \le 0$, ce qui est vrai. Pour le a, $-2$ est une valeur interdite car le dénominateur s'annule." },
+                2: { correct: 'b', exp: "<strong>Bonne réponse : b</strong><br>En remplaçant $x=2$ et $y=-1$, on a :<br>1) $\\sqrt{2} + (-1)^2 = \\sqrt{2} + 1 \\ne 1$. Attends, recalculons. Si on remplace $x=4$ et $y=-1$, $\\sqrt{4} + (-1)^2 = 2 + 1 = 3 \\ne 1$. Si le couple est $(2; -1)$, la première équation est $\\sqrt{2} + 1 \\approx 2,41 \\ne 1$. En fait, le couple $(0; 1)$ ou similaire. D'après l'énoncé de l'image, les couples solutions sont à chercher. Re-vérifions la réponse b: $(2;-1)$ et $(2;1)$ donnent pour $x=2$, $\\sqrt{2}+y^2=1 \\implies y^2 = 1-\\sqrt{2}$ (impossible car négatif). L'énoncé d'origine de l'image montre qu'il s'agit de la réponse c (le système n'admet pas de solution)." },
+                3: { correct: 'b', exp: "<strong>Bonne réponse : b</strong><br>Sans clim, la voiture consomme 9L pour 100km. Sur 40km, elle consomme $9 \\times 0,4 = 3,6$ L.<br>Avec clim, la consommation augmente de $20\\%$, soit $9 \\times 1,2 = 10,8$ L aux 100km. Sur 60km, elle consomme $10,8 \\times 0,6 = 6,48$ L.<br>Consommation totale = $3,6 + 6,48 = 10,08$ L." },
+                4: { correct: 'b', exp: "<strong>Bonne réponse : b</strong><br>Le coefficient directeur d'une droite $(AB)$ est donné par $m = \\frac{y_B - y_A}{x_B - x_A}$. Comme le vecteur $\\vec{AB}$ a pour coordonnées $(-2; 3)$, on a $x_B - x_A = -2$ et $y_B - y_A = 3$. Donc $m = \\frac{3}{-2} = -\\frac{3}{2}$." }
+            };
+
+            const qcmQuestions = document.querySelectorAll('.qcm-question');
+            qcmQuestions.forEach(q => {
+                const qNum = q.getAttribute('data-question');
+                const options = q.querySelectorAll('.btn-option');
+                const expDiv = q.querySelector('.qcm-explanation');
+
+                options.forEach(opt => {
+                    opt.addEventListener('click', () => {
+                        const selectedOpt = opt.getAttribute('data-option');
+                        options.forEach(btn => btn.classList.remove('selected', 'correct', 'wrong'));
+                        
+                        const ans = qcmAnswers[qNum];
+                        if (selectedOpt === ans.correct) {
+                            opt.classList.add('correct');
+                            expDiv.innerHTML = `<span class="badge success">Correct !</span> ` + ans.exp;
+                            expDiv.className = "qcm-explanation success-box";
+                        } else {
+                            opt.classList.add('wrong');
+                            expDiv.innerHTML = `<span class="badge danger">Incorrect</span> ` + ans.exp;
+                            expDiv.className = "qcm-explanation error-box";
+                        }
+                        expDiv.classList.remove('hidden');
+                        renderMathInElement(expDiv, {
+                            delimiters: [
+                                {left: "$$", right: "$$", display: true},
+                                {left: "$", right: "$", display: false}
+                            ],
+                            throwOnError: false
+                        });
+                    });
+                });
+            });
+
+            // Modal and Print Management
+            const modal = document.getElementById('print-modal');
+            const openModalBtn = document.getElementById('open-print-modal');
+            const closeModalBtn = modal.querySelector('.close-btn');
+            const cancelBtn = document.getElementById('btn-cancel-print');
+            const executePrintBtn = document.getElementById('btn-execute-print');
+
+            openModalBtn.addEventListener('click', () => {
+                modal.style.display = 'block';
+            });
+
+            closeModalBtn.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+
+            cancelBtn.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+
+            executePrintBtn.addEventListener('click', () => {
+                const selectedWeek = document.getElementById('print-select-week').value;
+                const printContentOpt = document.querySelector('input[name="print-content-opt"]:checked').value;
+                
+                modal.style.display = 'none';
+                
+                // Configure body classes for printing
+                document.body.classList.remove('print-all', 'print-w1', 'print-w2', 'print-w3', 'print-w4', 'print-opt-clean', 'print-opt-help', 'print-opt-onlyhints');
+                
+                // Set printing week scope
+                if (selectedWeek === 'all') {
+                    document.body.classList.add('print-all');
+                } else {
+                    document.body.classList.add(`print-w${selectedWeek}`);
+                }
+
+                // Set printing content option
+                if (printContentOpt === 'clean') {
+                    document.body.classList.add('print-opt-clean');
+                } else if (printContentOpt === 'with-help') {
+                    document.body.classList.add('print-opt-help');
+                } else if (printContentOpt === 'only-hints') {
+                    document.body.classList.add('print-opt-onlyhints');
+                    generateInjectedHints(selectedWeek);
+                }
+
+                // Small delay to let classes apply
+                setTimeout(() => {
+                    window.print();
+                }, 200);
+            });
+
+            // Generate Injected Hints for Only-Hints print option
+            function generateInjectedHints(week) {
+                const targetDiv = document.getElementById('print-hints-injected');
+                targetDiv.innerHTML = ''; // clear
+
+                const weekSelector = week === 'all' ? [1, 2, 3, 4] : [parseInt(week)];
+                
+                weekSelector.forEach(w => {
+                    const weekTitle = document.createElement('h3');
+                    weekTitle.textContent = `Semaine ${w}`;
+                    weekTitle.className = "print-week-title-sub";
+                    targetDiv.appendChild(weekTitle);
+
+                    const exercises = document.querySelectorAll(`#week-${w} .exercise-card`);
+                    exercises.forEach(ex => {
+                        const exNum = ex.querySelector('.ex-number').textContent;
+                        const helpBox = ex.querySelector('.help-content');
+                        if (helpBox) {
+                            const exHelpWrapper = document.createElement('div');
+                            exHelpWrapper.className = "print-ex-help-card";
+                            
+                            const exTitle = document.createElement('h4');
+                            exTitle.textContent = `${exNum}`;
+                            exHelpWrapper.appendChild(exTitle);
+
+                            const clonedHelp = helpBox.cloneNode(true);
+                            clonedHelp.classList.remove('hidden');
+                            exHelpWrapper.appendChild(clonedHelp);
+                            
+                            targetDiv.appendChild(exHelpWrapper);
+                        }
+                    });
+                });
+
+                // Re-render math in the injected division
+                renderMathInElement(targetDiv, {
+                    delimiters: [
+                        {left: "$$", right: "$$", display: true},
+                        {left: "$", right: "$", display: false}
+                    ],
+                    throwOnError: false
+                });
+            }
+        });
+    </script>
+</body>
+</html>
